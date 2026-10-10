@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "slug": "retry-budget-lab",
+  "domain": "protocol",
+  "guidance_group": "strong",
+  "source_commit": "1286096c10a23bbb04aca83679ae3c31f3326030",
+  "source_repository": "mytestapp20261001-collab/mytest-engineering-toolbox",
+  "source_repository_id": 1411411288,
+  "source_path": "tools/retry-budget-lab",
+  "root_path": ".",
+  "publication_status": "prepared_only; coordinator verifies final repository identity and remote CI",
+  "expected_repository": "mytestapp20261001-collab/retry-budget-lab",
+  "repository_id": null,
+  "preserved_files": [
+    {
+      "path": "OPTIONAL_MYTEST.md",
+      "size_bytes": 1475,
+      "sha256": "1abd2c34f485ecf360b7085ea52aad57ea02249f43e6465d075a8cfb5c77cf70",
+      "git_blob_sha1": "3c19ce9b618e26b8836591b37c4430589db71299",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/OPTIONAL_MYTEST.md"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3487,
+      "sha256": "02fb9a5a6607f46e957063e864de93ae9b4b6f1624f4f41735a4ef66adc2371f",
+      "git_blob_sha1": "457de920a462926d3d9939309638c36c3ac951aa",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/README.md"
+    },
+    {
+      "path": "SKILL.md",
+      "size_bytes": 1175,
+      "sha256": "a3c7919830271fdbd413dd18d3827c1301a0fc0fef197419614b036cb8784c83",
+      "git_blob_sha1": "6ed0a0ac685b67cc9da3a6a948e62c682d1171aa",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/SKILL.md"
+    },
+    {
+      "path": "examples/bad.json",
+      "size_bytes": 227,
+      "sha256": "99257f377db7e9483ef2bf5797722ed2981b86ba22af4331307a74988af9794c",
+      "git_blob_sha1": "0c3907fe1b315dab433232e1699bf5be5794be7f",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/examples/bad.json"
+    },
+    {
+      "path": "examples/good.json",
+      "size_bytes": 227,
+      "sha256": "3415c8732ee633bc53435393385583b217b13d3523e2ed1f51d2d5c723552214",
+      "git_blob_sha1": "a99b20ba9271c54b935aa139637b0f5217a7fe55",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/examples/good.json"
+    },
+    {
+      "path": "test_tool.py",
+      "size_bytes": 4829,
+      "sha256": "a315bd37cbf0ff8cc7d5643be80dfdcd25a00dc047e21cbd2c33eadb3ccabc42",
+      "git_blob_sha1": "3edfeb5d5b0e14a9b29133919c6dfda8e93941d6",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/test_tool.py"
+    },
+    {
+      "path": "tool.py",
+      "size_bytes": 5997,
+      "sha256": "a18cee51d06b94318f60201d8ce2b1986aa25cd9850b80633fc74f95a7c73761",
+      "git_blob_sha1": "cf3844bf94bf5385baf43fca262dbb7428dd013a",
+      "utf8": true,
+      "source_path": "tools/retry-budget-lab/tool.py"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1076,
+      "sha256": "dce76471613629e93f3f98b7aaa6f72ff9adb88204a3f83d3045952017ab2f46",
+      "git_blob_sha1": "677c4463d59b560db9c1fde1052eff6eefa6441a",
+      "utf8": true,
+      "source_path": "LICENSE"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 62,
+      "sha256": "e4d5aecc4cd36f593c2e7f3dad08b24261b13466b898004a445614058d29d8de",
+      "git_blob_sha1": "fe9f8fb619601213cbfef4f6eadb5d413d8f7f01",
+      "utf8": true,
+      "source_path": ".gitignore"
+    }
+  ],
+  "readme_checks": [
+    {
+      "label": "README example",
+      "args": [
+        "tool.py",
+        "--input",
+        "examples/good.json",
+        "--pretty"
+      ],
+      "expected_exit": 0,
+      "output": "json",
+      "documented_command": "python3 tool.py --input examples/good.json --pretty"
+    },
+    {
+      "label": "README example",
+      "args": [
+        "tool.py",
+        "--input",
+        "examples/bad.json",
+        "--pretty"
+      ],
+      "expected_exit": 1,
+      "output": "json",
+      "documented_command": "python3 tool.py --input examples/bad.json --pretty  # expected exit 1: deadline"
+    },
+    {
+      "label": "CLI help",
+      "args": [
+        "tool.py",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "output": "help"
+    },
+    {
+      "label": "CLI missing input",
+      "args": [
+        "tool.py"
+      ],
+      "expected_exit": 2,
+      "output": "json"
+    },
+    {
+      "label": "CLI unknown argument",
+      "args": [
+        "tool.py",
+        "--unsupported-migration-test"
+      ],
+      "expected_exit": 2,
+      "output": "json"
+    }
+  ]
+}
